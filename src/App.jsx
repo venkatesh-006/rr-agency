@@ -14,6 +14,13 @@ export default function App() {
     if (!strip || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
     let resumeTimer
+    const track = strip.querySelector('.hero-product-track')
+    const set = strip.querySelector('.hero-product-set')
+    const updateLoopDistance = () => {
+      if (track && set) track.style.setProperty('--marquee-distance', `${-set.offsetWidth}px`)
+    }
+    updateLoopDistance()
+    window.addEventListener('resize', updateLoopDistance)
     const pause = () => strip.classList.add('is-paused')
     const resume = () => strip.classList.remove('is-paused')
     const pauseForTouch = () => pause()
@@ -33,6 +40,7 @@ export default function App() {
 
     return () => {
       window.clearTimeout(resumeTimer)
+      window.removeEventListener('resize', updateLoopDistance)
       strip.removeEventListener('pointerenter', pauseOnMouse)
       strip.removeEventListener('pointerleave', resumeOnMouse)
       strip.removeEventListener('pointerdown', pauseForTouch)

@@ -53,12 +53,12 @@ section { max-width: 960px; margin: auto; padding: 56px 20px; }
 .hero-secondary { background: white; color: var(--blue); border-color: var(--blue); }
 .hero-product-strip { width: min(1080px, 100%); margin-top: 44px; overflow: hidden; touch-action: pan-x; }
 .hero-product-strip::-webkit-scrollbar { display: none; }
-.hero-product-track { display: flex; width: max-content; animation: hero-products-loop 30s linear infinite; }
+.hero-product-track { display: flex; width: max-content; animation: hero-products-loop 30s linear infinite; will-change: transform; transform: translate3d(0, 0, 0); }
 .hero-product-set { display: flex; flex: none; gap: 14px; padding-right: 14px; }
 .hero-product-strip.is-paused .hero-product-track { animation-play-state: paused; }
 @keyframes hero-products-loop {
   from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(var(--marquee-distance, -50%), 0, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-product-track { animation: none; }
