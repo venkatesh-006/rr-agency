@@ -11,41 +11,56 @@ export default function App() {
 
   useEffect(() => {
     const strip = heroProductStripRef.current
-    if (!strip || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    if (!strip) return undefined
 
-    let resumeTimer
     const track = strip.querySelector('.hero-product-track')
     const set = strip.querySelector('.hero-product-set')
-    const updateLoopDistance = () => {
-      if (track && set) track.style.setProperty('--marquee-distance', `${-set.offsetWidth}px`)
+    if (!track || !set) return undefined
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let paused = reducedMotion.matches
+    let resumeTimer
+
+    const pause = () => { paused = true }
+    const resume = () => { paused = false }
+    const pauseForTouch = (event) => {
+      if (event.pointerType === 'touch') pause()
     }
-    updateLoopDistance()
-    window.addEventListener('resize', updateLoopDistance)
-    const pause = () => strip.classList.add('is-paused')
-    const resume = () => strip.classList.remove('is-paused')
-    const pauseForTouch = () => pause()
     const resumeAfterTouch = (event) => {
       if (event.pointerType !== 'touch') return
       window.clearTimeout(resumeTimer)
-      resumeTimer = window.setTimeout(resume, 700)
+      resumeTimer = window.setTimeout(resume, reducedMotion.matches ? 1000000 : 700)
     }
     const pauseOnMouse = (event) => event.pointerType === 'mouse' && pause()
     const resumeOnMouse = (event) => event.pointerType === 'mouse' && resume()
+    const onReducedMotion = (event) => { paused = event.matches }
+
+    const gap = () => parseFloat(window.getComputedStyle(track).columnGap) || 0
+    const loopDistance = () => set.offsetWidth + gap()
+
+    const scrollProducts = window.setInterval(() => {
+      if (paused || document.hidden) return
+      if (strip.scrollWidth <= strip.clientWidth) return
+      strip.scrollLeft += 1
+      if (strip.scrollLeft >= loopDistance()) strip.scrollLeft = 0
+    }, 30)
 
     strip.addEventListener('pointerenter', pauseOnMouse)
     strip.addEventListener('pointerleave', resumeOnMouse)
     strip.addEventListener('pointerdown', pauseForTouch)
     strip.addEventListener('pointerup', resumeAfterTouch)
     strip.addEventListener('pointercancel', resumeAfterTouch)
+    reducedMotion.addEventListener?.('change', onReducedMotion)
 
     return () => {
       window.clearTimeout(resumeTimer)
-      window.removeEventListener('resize', updateLoopDistance)
+      window.clearInterval(scrollProducts)
       strip.removeEventListener('pointerenter', pauseOnMouse)
       strip.removeEventListener('pointerleave', resumeOnMouse)
       strip.removeEventListener('pointerdown', pauseForTouch)
       strip.removeEventListener('pointerup', resumeAfterTouch)
       strip.removeEventListener('pointercancel', resumeAfterTouch)
+      reducedMotion.removeEventListener?.('change', onReducedMotion)
     }
   }, [])
 
