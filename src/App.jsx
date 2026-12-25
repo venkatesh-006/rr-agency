@@ -14,8 +14,8 @@ export default function App() {
     if (!strip) return undefined
 
     const track = strip.querySelector('.hero-product-track')
-    const set = strip.querySelector('.hero-product-set')
-    if (!track || !set) return undefined
+    const sets = strip.querySelectorAll('.hero-product-set')
+    if (!track || sets.length < 2) return undefined
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let paused = reducedMotion.matches
@@ -35,11 +35,7 @@ export default function App() {
     const resumeOnMouse = (event) => event.pointerType === 'mouse' && resume()
     const onReducedMotion = (event) => { paused = event.matches }
 
-    const gap = () => parseFloat(window.getComputedStyle(track).columnGap) || 0
-    const loopDistance = () => {
-      const setWidth = set.getBoundingClientRect().width || set.offsetWidth
-      return setWidth > 0 ? setWidth + gap() : 0
-    }
+    const loopDistance = () => sets[1].offsetLeft - sets[0].offsetLeft
 
     const scrollProducts = window.setInterval(() => {
       if (paused || document.hidden) return
@@ -47,7 +43,9 @@ export default function App() {
       const distance = loopDistance()
       if (!distance) return
       strip.scrollLeft += 1
-      if (strip.scrollLeft >= distance) strip.scrollLeft = 0
+      if (strip.scrollLeft >= distance) {
+        strip.scrollLeft = strip.scrollLeft - distance
+      }
     }, 30)
 
     strip.addEventListener('pointerenter', pauseOnMouse)
