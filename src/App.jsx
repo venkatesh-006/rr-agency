@@ -36,13 +36,18 @@ export default function App() {
     const onReducedMotion = (event) => { paused = event.matches }
 
     const gap = () => parseFloat(window.getComputedStyle(track).columnGap) || 0
-    const loopDistance = () => set.offsetWidth + gap()
+    const loopDistance = () => {
+      const setWidth = set.getBoundingClientRect().width || set.offsetWidth
+      return setWidth > 0 ? setWidth + gap() : 0
+    }
 
     const scrollProducts = window.setInterval(() => {
       if (paused || document.hidden) return
       if (strip.scrollWidth <= strip.clientWidth) return
+      const distance = loopDistance()
+      if (!distance) return
       strip.scrollLeft += 1
-      if (strip.scrollLeft >= loopDistance()) strip.scrollLeft = 0
+      if (strip.scrollLeft >= distance) strip.scrollLeft = 0
     }, 30)
 
     strip.addEventListener('pointerenter', pauseOnMouse)
