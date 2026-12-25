@@ -13,48 +13,29 @@ export default function App() {
     const strip = heroProductStripRef.current
     if (!strip || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
-    let direction = 1
-    let paused = false
     let resumeTimer
-
-    const pause = () => { paused = true }
-    const resume = () => { paused = false }
-    const pauseWhileTouching = (event) => {
-      if (event.pointerType === 'touch') pause()
-    }
+    const pause = () => strip.classList.add('is-paused')
+    const resume = () => strip.classList.remove('is-paused')
+    const pauseForTouch = () => pause()
     const resumeAfterTouch = (event) => {
       if (event.pointerType !== 'touch') return
       window.clearTimeout(resumeTimer)
       resumeTimer = window.setTimeout(resume, 700)
     }
-    const pauseOnMouse = (event) => {
-      if (event.pointerType === 'mouse') pause()
-    }
-    const resumeOnMouse = (event) => {
-      if (event.pointerType === 'mouse') resume()
-    }
+    const pauseOnMouse = (event) => event.pointerType === 'mouse' && pause()
+    const resumeOnMouse = (event) => event.pointerType === 'mouse' && resume()
 
     strip.addEventListener('pointerenter', pauseOnMouse)
     strip.addEventListener('pointerleave', resumeOnMouse)
-    strip.addEventListener('pointerdown', pauseWhileTouching)
+    strip.addEventListener('pointerdown', pauseForTouch)
     strip.addEventListener('pointerup', resumeAfterTouch)
     strip.addEventListener('pointercancel', resumeAfterTouch)
 
-    const scrollProducts = window.setInterval(() => {
-      if (paused || document.hidden) return
-      if (strip.scrollWidth <= strip.clientWidth) return
-
-      strip.scrollLeft += direction
-      if (strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 1) direction = -1
-      if (strip.scrollLeft <= 1) direction = 1
-    }, 30)
-
     return () => {
-      window.clearInterval(scrollProducts)
       window.clearTimeout(resumeTimer)
       strip.removeEventListener('pointerenter', pauseOnMouse)
       strip.removeEventListener('pointerleave', resumeOnMouse)
-      strip.removeEventListener('pointerdown', pauseWhileTouching)
+      strip.removeEventListener('pointerdown', pauseForTouch)
       strip.removeEventListener('pointerup', resumeAfterTouch)
       strip.removeEventListener('pointercancel', resumeAfterTouch)
     }
@@ -110,9 +91,13 @@ export default function App() {
           </div>
           <div className="hero-product-strip" ref={heroProductStripRef} aria-label="Featured products">
             <div className="hero-product-track">
-              {products.map((product) => (
-                <div className="hero-product" key={product.id}>
-                  <img src={`img/${product.image}`} alt={product.en} />
+              {[0, 1].map((setIndex) => (
+                <div className="hero-product-set" key={setIndex} aria-hidden={setIndex === 1 ? 'true' : undefined}>
+                  {products.map((product) => (
+                    <div className="hero-product" key={`${setIndex}-${product.id}`}>
+                      <img src={`img/${product.image}`} alt={setIndex === 0 ? product.en : ''} />
+                    </div>
+                  ))}
                 </div>
               ))}
             </div>

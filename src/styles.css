@@ -51,9 +51,18 @@ section { max-width: 960px; margin: auto; padding: 56px 20px; }
 .outline { background: white; color: var(--blue); border-color: var(--blue); }
 .hero-primary { box-shadow: 0 10px 24px rgba(196, 22, 28, .18); }
 .hero-secondary { background: white; color: var(--blue); border-color: var(--blue); }
-.hero-product-strip { width: min(1080px, 100%); margin-top: 44px; overflow-x: scroll; overscroll-behavior-inline: contain; touch-action: pan-x; scrollbar-width: none; -webkit-overflow-scrolling: touch; will-change: scroll-position; }
+.hero-product-strip { width: min(1080px, 100%); margin-top: 44px; overflow: hidden; touch-action: pan-x; }
 .hero-product-strip::-webkit-scrollbar { display: none; }
-.hero-product-track { display: flex; width: max-content; gap: 14px; }
+.hero-product-track { display: flex; width: max-content; animation: hero-products-loop 30s linear infinite; }
+.hero-product-set { display: flex; flex: none; gap: 14px; padding-right: 14px; }
+.hero-product-strip.is-paused .hero-product-track { animation-play-state: paused; }
+@keyframes hero-products-loop {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-product-track { animation: none; }
+}
 .hero-product { flex: 0 0 165px; height: 150px; overflow: hidden; border: 5px solid white; border-radius: 18px; box-shadow: 0 14px 34px rgba(13, 59, 140, .13); }
 .hero-product img { width: 100%; height: 100%; object-fit: cover; }
 #products {
@@ -229,7 +238,7 @@ footer img { width: 72px; }
   .hero-content .actions { justify-content: center; }
   .actions { justify-content: center; }
   .hero-product-strip { margin-top: 36px; }
-  .hero-product-track { gap: 8px; }
+  .hero-product-set { gap: 8px; padding-right: 8px; }
   .hero-product { flex-basis: 112px; height: 90px; border-width: 3px; border-radius: 12px; }
   #products, #how, #contact { padding: 58px 16px; }
   .product-tab-list { grid-template-columns: repeat(3, minmax(85px, 1fr)); overflow-x: auto; }
