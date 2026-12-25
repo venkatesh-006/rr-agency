@@ -53,8 +53,8 @@ section { max-width: 960px; margin: auto; padding: 56px 20px; }
 .hero-secondary { background: white; color: var(--blue); border-color: var(--blue); }
 .hero-product-strip { width: min(1080px, 100%); margin-top: 44px; overflow: hidden; }
 .hero-product-strip::-webkit-scrollbar { display: none; }
-.hero-product-track { display: flex; width: max-content; animation: hero-products-loop 30s linear infinite; }
-.hero-product-set { display: flex; flex: none; gap: 14px; padding-right: 14px; }
+.hero-product-track { display: flex; width: max-content; animation: hero-products-loop 30s linear infinite; will-change: transform; }
+.hero-product-set { display: flex; flex: none; gap: 14px; }
 .hero-product-strip:hover .hero-product-track { animation-play-state: paused; }
 @keyframes hero-products-loop {
   from { transform: translate3d(0, 0, 0); }
@@ -238,7 +238,7 @@ footer img { width: 72px; }
   .hero-content .actions { justify-content: center; }
   .actions { justify-content: center; }
   .hero-product-strip { margin-top: 36px; }
-  .hero-product-set { gap: 8px; padding-right: 8px; }
+  .hero-product-set { gap: 8px; }
   .hero-product { flex-basis: 112px; height: 90px; border-width: 3px; border-radius: 12px; }
   #products, #how, #contact { padding: 58px 16px; }
   .product-tab-list { grid-template-columns: repeat(3, minmax(85px, 1fr)); overflow-x: auto; }
