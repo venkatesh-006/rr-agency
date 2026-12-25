@@ -16,12 +16,36 @@ export default function App() {
     let frameId
     let direction = 1
     let previousTime = 0
+    let paused = false
+    let resumeTimer
+
+    const pause = () => { paused = true }
+    const resume = () => { paused = false }
+    const pauseWhileTouching = (event) => {
+      if (event.pointerType === 'touch') pause()
+    }
+    const resumeAfterTouch = (event) => {
+      if (event.pointerType !== 'touch') return
+      window.clearTimeout(resumeTimer)
+      resumeTimer = window.setTimeout(resume, 700)
+    }
+    const pauseOnMouse = (event) => {
+      if (event.pointerType === 'mouse') pause()
+    }
+    const resumeOnMouse = (event) => {
+      if (event.pointerType === 'mouse') resume()
+    }
+
+    strip.addEventListener('pointerenter', pauseOnMouse)
+    strip.addEventListener('pointerleave', resumeOnMouse)
+    strip.addEventListener('pointerdown', pauseWhileTouching)
+    strip.addEventListener('pointerup', resumeAfterTouch)
+    strip.addEventListener('pointercancel', resumeAfterTouch)
 
     const scrollProducts = (time) => {
       if (time - previousTime >= 16) {
         previousTime = time
-        const isPaused = strip.matches(':hover') || strip.contains(document.activeElement)
-        if (!isPaused) {
+        if (!paused) {
           strip.scrollLeft += direction * 0.55
           if (strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 1) direction = -1
           if (strip.scrollLeft <= 1) direction = 1
@@ -31,7 +55,15 @@ export default function App() {
     }
 
     frameId = requestAnimationFrame(scrollProducts)
-    return () => cancelAnimationFrame(frameId)
+    return () => {
+      cancelAnimationFrame(frameId)
+      window.clearTimeout(resumeTimer)
+      strip.removeEventListener('pointerenter', pauseOnMouse)
+      strip.removeEventListener('pointerleave', resumeOnMouse)
+      strip.removeEventListener('pointerdown', pauseWhileTouching)
+      strip.removeEventListener('pointerup', resumeAfterTouch)
+      strip.removeEventListener('pointercancel', resumeAfterTouch)
+    }
   }, [])
 
   const change = (id, direction) => {

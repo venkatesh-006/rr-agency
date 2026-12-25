@@ -51,7 +51,7 @@ section { max-width: 960px; margin: auto; padding: 56px 20px; }
 .outline { background: white; color: var(--blue); border-color: var(--blue); }
 .hero-primary { box-shadow: 0 10px 24px rgba(196, 22, 28, .18); }
 .hero-secondary { background: white; color: var(--blue); border-color: var(--blue); }
-.hero-product-strip { width: min(1080px, 100%); margin-top: 44px; overflow-x: auto; scrollbar-width: none; }
+.hero-product-strip { width: min(1080px, 100%); margin-top: 44px; overflow-x: auto; overscroll-behavior-inline: contain; touch-action: pan-x; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .hero-product-strip::-webkit-scrollbar { display: none; }
 .hero-product-track { display: flex; width: max-content; gap: 14px; }
 .hero-product { flex: 0 0 165px; height: 150px; overflow: hidden; border: 5px solid white; border-radius: 18px; box-shadow: 0 14px 34px rgba(13, 59, 140, .13); }
