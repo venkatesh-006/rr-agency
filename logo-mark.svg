@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="58" fill="#0d3b8c"/>
+<circle cx="60" cy="60" r="50" fill="none" stroke="#ffd84d" stroke-width="2"/>
+<path d="M60 14C60 14 51 25 51 31a9 9 0 0 0 18 0c0-6-9-17-9-17Z" fill="#fff"/>
+<text x="60" y="84" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="44" fill="#fff">RR</text>
+<path d="M34 94q26 14 52 0" fill="none" stroke="#ffd84d" stroke-width="4" stroke-linecap="round"/>
+</svg>
