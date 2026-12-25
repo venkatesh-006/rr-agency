@@ -1,71 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { shop, products, productCategories } from './data.js'
 
 export default function App() {
-  const heroProductStripRef = useRef(null)
   const [qty, setQty] = useState({})
   const [name, setName] = useState('')
   const [mobile, setMobile] = useState('')
   const [address, setAddress] = useState('')
   const [activeCategory, setActiveCategory] = useState(productCategories[0].name)
-
-  useEffect(() => {
-    const strip = heroProductStripRef.current
-    if (!strip) return undefined
-
-    const track = strip.querySelector('.hero-product-track')
-    const sets = strip.querySelectorAll('.hero-product-set')
-    if (!track || sets.length < 2) return undefined
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let paused = reducedMotion.matches
-    let resumeTimer
-
-    const pause = () => { paused = true }
-    const resume = () => { paused = false }
-    const pauseForTouch = (event) => {
-      if (event.pointerType === 'touch') pause()
-    }
-    const resumeAfterTouch = (event) => {
-      if (event.pointerType !== 'touch') return
-      window.clearTimeout(resumeTimer)
-      resumeTimer = window.setTimeout(resume, reducedMotion.matches ? 1000000 : 700)
-    }
-    const pauseOnMouse = (event) => event.pointerType === 'mouse' && pause()
-    const resumeOnMouse = (event) => event.pointerType === 'mouse' && resume()
-    const onReducedMotion = (event) => { paused = event.matches }
-
-    const loopDistance = () => sets[1].offsetLeft - sets[0].offsetLeft
-
-    const scrollProducts = window.setInterval(() => {
-      if (paused || document.hidden) return
-      if (strip.scrollWidth <= strip.clientWidth) return
-      const distance = loopDistance()
-      if (!distance) return
-      strip.scrollLeft += 1
-      if (strip.scrollLeft >= distance) {
-        strip.scrollLeft = strip.scrollLeft - distance
-      }
-    }, 30)
-
-    strip.addEventListener('pointerenter', pauseOnMouse)
-    strip.addEventListener('pointerleave', resumeOnMouse)
-    strip.addEventListener('pointerdown', pauseForTouch)
-    strip.addEventListener('pointerup', resumeAfterTouch)
-    strip.addEventListener('pointercancel', resumeAfterTouch)
-    reducedMotion.addEventListener?.('change', onReducedMotion)
-
-    return () => {
-      window.clearTimeout(resumeTimer)
-      window.clearInterval(scrollProducts)
-      strip.removeEventListener('pointerenter', pauseOnMouse)
-      strip.removeEventListener('pointerleave', resumeOnMouse)
-      strip.removeEventListener('pointerdown', pauseForTouch)
-      strip.removeEventListener('pointerup', resumeAfterTouch)
-      strip.removeEventListener('pointercancel', resumeAfterTouch)
-      reducedMotion.removeEventListener?.('change', onReducedMotion)
-    }
-  }, [])
 
   const change = (id, direction) => {
     const product = products.find((item) => item.id === id)
@@ -115,7 +56,7 @@ export default function App() {
               </div>
             </div>
           </div>
-          <div className="hero-product-strip" ref={heroProductStripRef} aria-label="Featured products">
+          <div className="hero-product-strip" aria-label="Featured products">
             <div className="hero-product-track">
               {[0, 1].map((setIndex) => (
                 <div className="hero-product-set" key={setIndex} aria-hidden={setIndex === 1 ? 'true' : undefined}>
