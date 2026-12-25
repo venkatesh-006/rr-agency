@@ -57,17 +57,11 @@ export default function App() {
             </div>
           </div>
           <div className="hero-product-strip" aria-label="Featured products">
-            <div className="hero-product-track">
-              {[0, 1].map((setIndex) => (
-                <div className="hero-product-set" key={setIndex} aria-hidden={setIndex === 1 ? 'true' : undefined}>
-                  {products.map((product) => (
-                    <div className="hero-product" key={`${setIndex}-${product.id}`}>
-                      <img src={`img/${product.image}`} alt={setIndex === 0 ? product.en : ''} />
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
+            {products.map((product) => (
+              <div className="hero-product" key={product.id}>
+                <img src={`img/${product.image}`} alt={product.en} />
+              </div>
+            ))}
           </div>
         </div>
 
