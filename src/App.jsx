@@ -13,9 +13,7 @@ export default function App() {
     const strip = heroProductStripRef.current
     if (!strip || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
-    let frameId
     let direction = 1
-    let previousTime = 0
     let paused = false
     let resumeTimer
 
@@ -42,21 +40,17 @@ export default function App() {
     strip.addEventListener('pointerup', resumeAfterTouch)
     strip.addEventListener('pointercancel', resumeAfterTouch)
 
-    const scrollProducts = (time) => {
-      if (time - previousTime >= 16) {
-        previousTime = time
-        if (!paused) {
-          strip.scrollLeft += direction * 0.55
-          if (strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 1) direction = -1
-          if (strip.scrollLeft <= 1) direction = 1
-        }
-      }
-      frameId = requestAnimationFrame(scrollProducts)
-    }
+    const scrollProducts = window.setInterval(() => {
+      if (paused || document.hidden) return
+      if (strip.scrollWidth <= strip.clientWidth) return
 
-    frameId = requestAnimationFrame(scrollProducts)
+      strip.scrollLeft += direction
+      if (strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 1) direction = -1
+      if (strip.scrollLeft <= 1) direction = 1
+    }, 30)
+
     return () => {
-      cancelAnimationFrame(frameId)
+      window.clearInterval(scrollProducts)
       window.clearTimeout(resumeTimer)
       strip.removeEventListener('pointerenter', pauseOnMouse)
       strip.removeEventListener('pointerleave', resumeOnMouse)
