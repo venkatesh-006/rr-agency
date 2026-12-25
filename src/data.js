@@ -13,7 +13,7 @@ export const productCategories = [
     name: 'Mushroom',
     description: 'Our main fresh produce',
     products: [
-      { id: 'mushroom', en: 'Mushroom', unit: 'g', step: 200, image: 'mushroom.png' },
+      { id: 'mushroom', en: 'Mushroom', unit: 'g', step: 200, image: 'mushroom.jpg' },
     ],
   },
   {

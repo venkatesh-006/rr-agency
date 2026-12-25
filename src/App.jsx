@@ -44,7 +44,13 @@ export default function App() {
         <div className="hero">
           <div className="hero-banner">
             <div className="hero-image">
-              <img src="img/mushroom.png" alt="Fresh mushrooms" />
+              <img
+                src="img/mushroom.jpg"
+                alt="Fresh mushrooms"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
             </div>
             <div className="hero-content">
               <span className="hero-eyebrow">Trusted local dairy & produce</span>
